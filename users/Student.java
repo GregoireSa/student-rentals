@@ -7,23 +7,23 @@ public class Student extends User {
     String university;
     boolean verified;
 
-    public Student(String name, String email, String phone, String stUniversity) {
+    public Student(String name, String email, String phone, String sUniversity) {
         super(name, email, phone);
         studentId = UUID.randomUUID();
-        university = stUniversity;
+        university = sUniversity;
         verified = false;
     }
     
-    UUID getStudentId(){
+    public UUID getStudentId(){
         return studentId;
     }
-    String getUniversity(){
+    public String getUniversity(){
         return university;
     }
-    boolean isVerified(){
+    public boolean isVerified(){
         return verified;
     }
-    void setVerified(boolean newVerified){
+    public void setVerified(boolean newVerified){
         verified = newVerified;
     }
 }
