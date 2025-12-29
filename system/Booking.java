@@ -12,10 +12,10 @@ public class Booking {
         CANCELLED
     }
 
-    UUID bookingId;
-    UUID requestId;
-    UUID listingId;
-    UUID studentId;
+    final UUID bookingId;
+    final UUID requestId;
+    final UUID listingId;
+    final UUID studentId;
     DateRange stay;
     BigDecimal agreedPrice;
     BigDecimal depositHeld;
@@ -36,6 +36,26 @@ public class Booking {
 
     public UUID getBookingId(){
         return bookingId;
+    }
+
+    public UUID getRequestId(){
+        return requestId;
+    }
+
+    public UUID getListingId(){
+        return listingId;
+    }
+
+    public UUID getStudentId(){
+        return studentId;
+    }
+
+    public BigDecimal getPrice(){
+        return agreedPrice;
+    }
+
+    public BigDecimal getDeposit(){
+        return depositHeld;
     }
 
     public BookingStatus getBookingStatus(){
