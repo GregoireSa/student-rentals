@@ -1,6 +1,7 @@
 package system;
 import java.math.BigDecimal;
 import java.util.UUID;
+import users.Student;
 
 
 public class Booking {
@@ -14,20 +15,20 @@ public class Booking {
 
     final UUID bookingId;
     final UUID requestId;
-    final UUID listingId;
-    final UUID studentId;
+    final Listing listing;
+    final Student student;
     DateRange stay;
     BigDecimal agreedPrice;
     BigDecimal depositHeld;
     BookingStatus status;
 
-    public Booking(UUID bRequestId, UUID bListingId, UUID bStudentId,
+    public Booking(UUID bRequestId, Listing bListing, Student bStudent,
         DateRange bStay, BigDecimal price, BigDecimal deposit){
 
             bookingId = UUID.randomUUID();
             requestId = bRequestId;
-            listingId = bListingId;
-            studentId = bStudentId;
+            listing = bListing;
+            student = bStudent;
             stay = bStay;
             agreedPrice = price;
             depositHeld = deposit;
@@ -42,12 +43,12 @@ public class Booking {
         return requestId;
     }
 
-    public UUID getListingId(){
-        return listingId;
+    public Listing getListing(){
+        return listing;
     }
 
-    public UUID getStudentId(){
-        return studentId;
+    public Student getStudent(){
+        return student;
     }
 
     public BigDecimal getPrice(){
