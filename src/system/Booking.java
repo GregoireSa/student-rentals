@@ -14,7 +14,7 @@ public class Booking {
     }
 
     final UUID bookingId;
-    final UUID requestId;
+    final BookingRequest request;
     final Listing listing;
     final Student student;
     DateRange stay;
@@ -22,11 +22,11 @@ public class Booking {
     BigDecimal depositHeld;
     BookingStatus status;
 
-    public Booking(UUID bRequestId, Listing bListing, Student bStudent,
+    public Booking(BookingRequest bRequest, Listing bListing, Student bStudent,
         DateRange bStay, BigDecimal price, BigDecimal deposit){
 
             bookingId = UUID.randomUUID();
-            requestId = bRequestId;
+            request = bRequest;
             listing = bListing;
             student = bStudent;
             stay = bStay;
@@ -39,8 +39,8 @@ public class Booking {
         return bookingId;
     }
 
-    public UUID getRequestId(){
-        return requestId;
+    public BookingRequest getRequest(){
+        return request;
     }
 
     public Listing getListing(){
