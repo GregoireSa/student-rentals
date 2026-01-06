@@ -36,4 +36,23 @@ public class UserStorage {
     public void addHomeOwner(HomeOwner newOwner){
         homeOwners.add(newOwner);
     }
+
+    public boolean emailExists(String email){
+        
+        String newEmail = email.trim().toLowerCase();
+
+        for (Student s : students){
+            String ExistingEmail = s.getEmail().trim().toLowerCase();
+            if (ExistingEmail.equals(newEmail)){
+                return true;
+            }
+        }
+        for (HomeOwner o : homeOwners){
+            String ExistingEmail = o.getEmail().trim().toLowerCase();
+            if (ExistingEmail.equals(newEmail)){
+                return true;
+            }
+        }
+        return false;
+    }
 }
