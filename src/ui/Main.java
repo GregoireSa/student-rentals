@@ -1,4 +1,4 @@
-package interface;
+package ui;
 
 public class Main {
     
