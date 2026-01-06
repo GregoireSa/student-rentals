@@ -8,7 +8,8 @@ public class Booking {
     
     public enum BookingStatus {
         AWAITING_PAYMENT,
-        PAID,
+        DEPOSIT_PAID,
+        RENT_PAID,
         REFUNDED,
         CANCELLED
     }
@@ -60,13 +61,19 @@ public class Booking {
     }
 
     public void refund(){
-        if (status == BookingStatus.PAID){
+        if (status == BookingStatus.RENT_PAID){
             status = BookingStatus.REFUNDED;
         }
     }
-    public void pay(){
+    public void pay_deposit(){
         if (status == BookingStatus.AWAITING_PAYMENT){
-            status = BookingStatus.PAID;
+            status = BookingStatus.DEPOSIT_PAID;
+        }
+    }
+    public void pay_rent(){
+        if (status == BookingStatus.AWAITING_PAYMENT ||
+            status == BookingStatus.DEPOSIT_PAID){
+            status = BookingStatus.RENT_PAID;
         }
     }
     public void cancel(){

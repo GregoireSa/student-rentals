@@ -31,10 +31,10 @@ public class BookingManager {
             throw new IllegalArgumentException("Fields cannot be null.");
         }
         // signum returns -1 if -ve, 1 if +ve, and 0 if zero
-        if (price.signum() < 0){
+        if (price.signum() <= 0){
             throw new IllegalArgumentException("Price must be greater than 0.");
         }
-        if (deposit.signum() < 0){
+        if (deposit.signum() <= 0){
             throw new IllegalArgumentException("Deposit must be greater than 0.");
         }
         if (deposit.compareTo(price) > 0){
