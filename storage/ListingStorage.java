@@ -8,7 +8,7 @@ public class ListingStorage {
     
     private final ArrayList<Listing> listings = new ArrayList<>();
 
-    public Listing findBooking(UUID listingId){
+    public Listing findListing(UUID listingId){
         
         for (Listing l : listings){
             if (l.getListingId().equals(listingId)){
@@ -18,7 +18,7 @@ public class ListingStorage {
         return null;
     }
 
-    public void addBooking(Listing newListing){
+    public void addListing(Listing newListing){
         listings.add(newListing);
     }
 }
