@@ -3,7 +3,7 @@ import java.util.UUID;
 
 public class User {
 
-    enum UserStatus{
+    public enum UserStatus{
         ACTIVE,
         SUSPENDED
     }
