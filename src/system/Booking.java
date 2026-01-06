@@ -22,14 +22,13 @@ public class Booking {
     private BigDecimal depositHeld;
     private BookingStatus status;
 
-    public Booking(BookingRequest bRequest, Listing bListing, Student bStudent,
-        DateRange bStay, BigDecimal price, BigDecimal deposit){
+    public Booking(BookingRequest bRequest, BigDecimal price, BigDecimal deposit){
 
             bookingId = UUID.randomUUID();
             request = bRequest;
-            listing = bListing;
-            student = bStudent;
-            stay = bStay;
+            listing = request.getListing();
+            student = request.getStudent();
+            stay = request.getStay();
             agreedPrice = price;
             depositHeld = deposit;
             status = BookingStatus.AWAITING_PAYMENT;

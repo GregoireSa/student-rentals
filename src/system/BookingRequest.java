@@ -7,7 +7,8 @@ public class BookingRequest {
     public enum BookingRequestStatus {
         PENDING,
         APPROVED,
-        REJECTED
+        REJECTED,
+        CANCELLED
     }
 
     private final UUID requestId;
@@ -18,14 +19,14 @@ public class BookingRequest {
     private BookingRequestStatus requestStatus;
 
     public BookingRequest(Student rStudent, Listing rListing,
-        DateRange rStay, int rOccupants, BookingRequestStatus status){
+        DateRange rStay, int rOccupants){
             
             requestId = UUID.randomUUID();
             student = rStudent;
             listing = rListing;
             stay = rStay;
             occupants = rOccupants;
-            requestStatus = status;
+            requestStatus = BookingRequestStatus.PENDING;
         }
 
     public UUID getRequestId(){
@@ -52,6 +53,9 @@ public class BookingRequest {
     }
     public void approve(){
         requestStatus = BookingRequestStatus.APPROVED;
+    }
+    public void cancel(){
+        requestStatus = BookingRequestStatus.CANCELLED;
     }
     public void setStay(DateRange newStay){
         stay = newStay;
