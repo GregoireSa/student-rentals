@@ -8,8 +8,8 @@ public class HomeOwner extends User {
         PAYPAL
     }
 
-    PaymentMethod paymentMethod;
-    boolean identityVerified;
+    private PaymentMethod paymentMethod;
+    private boolean identityVerified;
 
     public HomeOwner(String name, String email, String phone, PaymentMethod hpaymentMethod) {
         
@@ -24,8 +24,15 @@ public class HomeOwner extends User {
     public boolean isIndentityVerified(){
         return identityVerified;
     }
-    public void updatePaymentMethod(PaymentMethod newMethod){
+
+    public void setPaymentMethod(PaymentMethod newMethod){
         paymentMethod = newMethod;
+    }
+    public void verify(){
+        identityVerified = true;
+    }
+    public void unverify(){
+        identityVerified = false;
     }
 
 }

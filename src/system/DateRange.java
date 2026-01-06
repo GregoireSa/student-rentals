@@ -3,8 +3,8 @@ import java.time.LocalDate;
 
 public class DateRange {
     
-    LocalDate startDate;
-    LocalDate endDate;
+    private LocalDate startDate;
+    private LocalDate endDate;
 
     public DateRange(LocalDate start, LocalDate end){
         if (start == null || end == null){

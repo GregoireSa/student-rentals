@@ -17,15 +17,15 @@ public class Listing {
         UNAVAILABLE
     }
 
-    final UUID listingId;
-    final HomeOwner owner;
-    Address address;
-    RoomType roomType;
-    int maxOccupants;
-    BigDecimal pricePerWeek;
-    BigDecimal deposit;
-    ArrayList<DateRange> availability;
-    ListingStatus status;
+    private final UUID listingId;
+    private final HomeOwner owner;
+    private Address address;
+    private RoomType roomType;
+    private int maxOccupants;
+    private BigDecimal pricePerWeek;
+    private BigDecimal deposit;
+    private ArrayList<DateRange> availability;
+    private ListingStatus status;
 
     public Listing(HomeOwner lOwner, Address lAddress, RoomType lRoomType,
         int lMaxOccupants, BigDecimal lPricePerWeek, BigDecimal lDeposit,

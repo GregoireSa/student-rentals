@@ -8,11 +8,11 @@ public class User {
         SUSPENDED
     }
 
-    UUID id;
-    String name;
-    String email;
-    String phone;
-    UserStatus status;
+    private final UUID id;
+    private String name;
+    private String email;
+    private String phone;
+    private UserStatus status;
 
     public User (String uName, String uEmail, String uPhone) {
         id = UUID.randomUUID();
@@ -37,10 +37,20 @@ public class User {
     public boolean isActive(){
         return status == UserStatus.ACTIVE;
     }
+
     public void suspend(){
         status = UserStatus.SUSPENDED;
     }
     public void reactivate(){
         status = UserStatus.ACTIVE;
+    }
+    public void setName(String newName){
+        name = newName;
+    }
+    public void setEmail(String newEmail){
+        email = newEmail;
+    }
+    public void setPhone(String newPhone){
+        phone = newPhone;
     }
 }

@@ -17,11 +17,11 @@ public class Payment {
         REFUNDED
     }
 
-    final UUID paymentId;
-    final Booking booking;
-    BigDecimal amount;
-    PaymentType paymentType;
-    PaymentStatus paymentStatus;
+    private final UUID paymentId;
+    private final Booking booking;
+    private BigDecimal amount;
+    private PaymentType paymentType;
+    private PaymentStatus paymentStatus;
 
     public Payment(Booking pBooking, BigDecimal pAmount,
         PaymentType pPaymentType, PaymentStatus pPaymentStatus){

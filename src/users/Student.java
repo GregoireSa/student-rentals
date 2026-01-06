@@ -3,9 +3,9 @@ import java.util.UUID;
 
 public class Student extends User {
 
-    UUID studentId;
-    String university;
-    boolean verified;
+    private final UUID studentId;
+    private String university;
+    private boolean verified;
 
     public Student(String name, String email, String phone, String sUniversity) {
         super(name, email, phone);
@@ -22,6 +22,10 @@ public class Student extends User {
     }
     public boolean isVerified(){
         return verified;
+    }
+
+    public void setUniversity(String newUniversity){
+        university = newUniversity;
     }
     public void setVerified(boolean newVerified){
         verified = newVerified;
