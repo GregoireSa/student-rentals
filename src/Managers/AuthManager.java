@@ -3,6 +3,7 @@ package managers;
 import storage.UserStorage;
 import users.HomeOwner;
 import users.Student;
+import users.User;
 
 public class AuthManager {
     
@@ -26,23 +27,24 @@ public class AuthManager {
         if (!email.contains("@")){
             throw new IllegalArgumentException("Email must contain '@'.");
         }
-        if (userStorage.emailExists(email)){
+        if (userStorage.findStudentByEmail(email) != null ||
+            userStorage.findOwnerByEmail(email) != null){
             throw new IllegalStateException("Email already exists.");
         }
 
     }
 
-    public void validateUniversity(String university){
+    private void validateUniversity(String university){
         
         if (university == null || university.isBlank()){
             throw new IllegalArgumentException("University cannot be null/blank.");
         }
     }
 
-    public void validatePaymentMethod(HomeOwner.PaymentMethod paymentMethod){
+    private void validatePaymentMethod(HomeOwner.PaymentMethod paymentMethod){
         
         if (paymentMethod == null){
-            throw new IllegalArgumentException("Payment method cannot be null/blank.");
+            throw new IllegalArgumentException("Payment method cannot be null.");
         }
     }
 
@@ -72,5 +74,30 @@ public class AuthManager {
         HomeOwner newOwner = new HomeOwner(name, email, phone, paymentMethod);
         userStorage.addHomeOwner(newOwner);
         return newOwner;
+    }
+
+    public User loginByEmail(String email){
+
+        if (email == null || email.isBlank()){
+            throw new IllegalArgumentException("Email cannot be null/blank.");
+        }
+
+        Student s = userStorage.findStudentByEmail(email);
+        if (s != null){
+            if (!s.isActive()){
+                throw new IllegalStateException("User is suspended.");
+            }
+            return s;
+        }
+
+        HomeOwner o = userStorage.findOwnerByEmail(email);
+        if (o != null){
+            if (!o.isActive()){
+                throw new IllegalStateException("User is suspended.");
+            }
+            return o;
+        }
+        
+        throw new IllegalArgumentException("No account linked to the email."); 
     }
 }
