@@ -73,7 +73,11 @@ public class ConsoleHelper {
         }
     }
 
-    public void printLn(String s){
+    public void title(String s){
+        System.out.println("==== " + s + " ====\n");
+    }
+
+    public void text(String s){
         System.out.println(s);
     }
 

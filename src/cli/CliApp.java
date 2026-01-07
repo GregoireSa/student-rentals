@@ -20,12 +20,16 @@ public class CliApp {
         session = new Session();
     }
 
+    public void stop(){
+        running = false;
+    }
+
     public void run(){
 
         while (running){
 
             if (!session.isLoggedIn()){
-                new WelcomeMenu(context, io, session).show();
+                new WelcomeMenu(context, io, session, this).show();
             }
             else if (session.getUser() instanceof Student){
                 new StudentMenu(context, io, session).show();
@@ -33,8 +37,6 @@ public class CliApp {
             else {
                 new OwnerMenu(context, io, session).show();
             }
-
         }
-
     }
 }
