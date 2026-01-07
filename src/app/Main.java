@@ -32,8 +32,8 @@ public class Main {
         );
 
         // start CLI
-        CliApp app = new CliApp();
-        app.run(context);
+        CliApp app = new CliApp(context);
+        app.run();
 
     }
 }

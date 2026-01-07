@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
-public class ConsoleHelpers {
+public class ConsoleHelper {
     
     private final Scanner scanner = new Scanner(System.in);
 
