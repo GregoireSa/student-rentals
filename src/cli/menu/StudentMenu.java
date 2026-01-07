@@ -57,14 +57,7 @@ public class StudentMenu {
         
         for (int i = 0; i < listings.size(); i++){
             Listing l = listings.get(i);
-            io.text(
-                "(" + (i + 1) + ") " +
-                l.getListingId() + " | " +
-                l.getAddress().getCity() + " | " +
-                "£" + l.getPricePerWeek() + " | " +
-                l.getMaxOccupants() + " | " +
-                l.getStatusString()
-            );
+            io.text("(" + (i + 1) + ") " + l.toString());
         }
         io.text("");
         io.text("(n) view listing 'n'");

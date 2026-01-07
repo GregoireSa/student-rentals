@@ -101,4 +101,13 @@ public class Listing {
         roomType = newRoomType;
     }
 
+    @Override
+    public String toString(){
+        return getListingId() + " | " +
+                getAddress().getCity() + " | " +
+                "£" + getPricePerWeek() + " | " +
+                getMaxOccupants() + " | " +
+                getStatusString();
+    }
+
 }
