@@ -64,7 +64,7 @@ public class StudentMenu {
         io.text("(0) return to menu");
         int choice = io.readInt("Choose option");
         
-        if (choice == 0){} // returns to .show() method
+        if (choice == 0) return;
         else if (choice > 0 && choice <= listings.size()){
             Listing selectedListing = listings.get(choice - 1);
             viewListing(selectedListing);
@@ -98,7 +98,7 @@ public class StudentMenu {
 
         switch (choice){
             case 1 -> createRequest();
-            case 0 -> {} // returns to .show() method
+            case 0 -> {return;}
 
             default -> io.printError("Invalid option.");
         }
