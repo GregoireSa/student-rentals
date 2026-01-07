@@ -99,4 +99,17 @@ public class BookingManager {
         return studentRequests;
     }
 
+    public ArrayList<BookingRequest> getOwnerRequests(HomeOwner owner){
+
+        ArrayList<BookingRequest> requests = requestStorage.getRequests();
+        ArrayList<BookingRequest> ownerRequests = new ArrayList<>();
+
+        for (BookingRequest r : requests){
+            if (r.getListing().getOwner().equals(owner)){
+                ownerRequests.add(r);
+            }
+        }
+        return ownerRequests;
+    }
+
 }

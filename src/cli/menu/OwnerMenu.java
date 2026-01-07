@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import system.Address;
+import system.BookingRequest;
 import system.DateRange;
 import system.Listing;
 import users.HomeOwner;
@@ -178,6 +179,42 @@ public class OwnerMenu {
 
     public void viewRequests(){
 
+        HomeOwner owner = validateOwner();
+        
+        ArrayList<BookingRequest> myRequests = context.bookings().getOwnerRequests(owner);
+
+        if (myRequests.isEmpty()){
+            io.printError("You don't have any requests yet.");
+            return;
+        }
+
+        io.next();
+        io.title("My Requests");
+        io.text("City - Stay - Number of Occupants - status");
+
+        for (int i = 0; i < myRequests.size(); i++){
+            BookingRequest r = myRequests.get(i);
+            io.text("(" + (i + 1) + ") " + r.toString());
+        }
+
+        io.text("");
+        io.text("(n) view request 'n'");
+        io.text("(0) return to menu");
+        int choice = io.readInt("Choose option");
+        
+        if (choice == 0) return;
+        else if (choice > 0 && choice <= myRequests.size()){
+            BookingRequest selectedRequest = myRequests.get(choice - 1);
+            viewRequest(selectedRequest);
+        }
+        else {
+            io.printError("Invalid choice.");
+        }
+    }
+
+    public void viewRequest(BookingRequest request){
+
+        
     }
 
     public void logOut(){

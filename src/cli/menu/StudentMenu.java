@@ -187,7 +187,7 @@ public class StudentMenu {
         }
 
         io.text("");
-        io.text("(n) view listing 'n'");
+        io.text("(n) view request 'n'");
         io.text("(0) return to menu");
         int choice = io.readInt("Choose option");
 
