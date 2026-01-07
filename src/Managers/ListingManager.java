@@ -60,7 +60,7 @@ public class ListingManager {
             return newListing;
     }
 
-    public ArrayList<Listing> findListingByOwner(HomeOwner owner){
+    public ArrayList<Listing> findListingsByOwner(HomeOwner owner){
         
         ArrayList<Listing> ownerListings = new ArrayList<>();
         
