@@ -162,7 +162,7 @@ public class StudentMenu {
 
         BookingRequest request = context.bookings().requestBooking(student, listing, stay, occupants);
         io.text("Booking request successfully created. Status: " + request.getStatus().toString().toLowerCase());
-        io.readLine("Press enter to continue.");
+        viewRequest(request);
 
     }
 
@@ -208,11 +208,13 @@ public class StudentMenu {
         io.title(request.getListing().getAddress().getCity() + " Request" +
         " [" + request.getStatus().toString().toLowerCase() + "]");
         io.text("ID: " + request.getRequestId());
-        io.text("Student: " + validateStudent().getName());
+        io.text("Student: " + request.getStudent().getName());
         io.text("Owner: " + request.getListing().getOwner().getName());
         io.text("Address: " + request.getListing().getAddress().toString());
         io.text("Stay: " + request.getStay().getStart() + " - " + request.getStay().getEnd());
         io.text("Number of occupants: " + request.getOccupants() + " people");
+
+        io.readLine("Press enter to return to menu.");
     }
 
     public void logOut(){

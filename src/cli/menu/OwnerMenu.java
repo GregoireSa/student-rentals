@@ -214,7 +214,40 @@ public class OwnerMenu {
 
     public void viewRequest(BookingRequest request){
 
-        
+        io.next();
+        // show "{city name} request [{status}]"
+        io.title(request.getListing().getAddress().getCity() + " Request" +
+        " [" + request.getStatus().toString().toLowerCase() + "]");
+        io.text("ID: " + request.getRequestId());
+        io.text("Student: " + request.getStudent().getName());
+        io.text("Owner: " + request.getListing().getOwner().getName());
+        io.text("Address: " + request.getListing().getAddress().toString());
+        io.text("Stay: " + request.getStay().getStart() + " - " + request.getStay().getEnd());
+        io.text("Number of occupants: " + request.getOccupants() + " people");
+        io.text("");
+
+        // allow status changes if request is pending
+        if (request.getStatus().equals(BookingRequest.BookingRequestStatus.PENDING)){
+            io.text("(1) approve request");
+            io.text("(2) reject request");
+            io.text("(0) return to menu");
+            
+            Listing listing = request.getListing();
+            HomeOwner owner = listing.getOwner();
+            BigDecimal price = listing.getPricePerWeek();
+            BigDecimal deposit = listing.getDeposit();
+
+            int choice = io.readInt("Choose option");
+            switch (choice){
+                case 1 -> context.bookings().approveBookingRequest(request, owner, price, deposit);
+                case 2 -> context.bookings().rejectBookingRequest(request);
+                case 0 -> {return;}
+                default -> io.printError("Invalid input.");
+            }
+        }
+        else {
+            io.readLine("Press enter to return to menu.");
+        }
     }
 
     public void logOut(){
