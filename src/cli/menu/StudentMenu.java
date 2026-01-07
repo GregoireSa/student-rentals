@@ -53,7 +53,7 @@ public class StudentMenu {
 
         io.next();
         io.title("Available Listings");
-        io.text("ID - City - £/week - No Occupants - status");
+        io.text("City - £/week - No Occupants - status");
         
         for (int i = 0; i < listings.size(); i++){
             Listing l = listings.get(i);

@@ -29,7 +29,7 @@ public class Listing {
 
     public Listing(HomeOwner lOwner, Address lAddress, RoomType lRoomType,
         int lMaxOccupants, BigDecimal lPricePerWeek, BigDecimal lDeposit,
-        ArrayList<DateRange> lAvailability, ListingStatus lStatus){
+        ArrayList<DateRange> lAvailability){
 
         listingId = UUID.randomUUID();
         owner = lOwner;
@@ -39,7 +39,7 @@ public class Listing {
         pricePerWeek = lPricePerWeek;
         deposit = lDeposit;
         availability = lAvailability;
-        status = lStatus;
+        status = ListingStatus.AVAILABLE;
     }
 
     public UUID getListingId(){
@@ -103,8 +103,7 @@ public class Listing {
 
     @Override
     public String toString(){
-        return getListingId() + " | " +
-                getAddress().getCity() + " | " +
+        return getAddress().getCity() + " | " +
                 "£" + getPricePerWeek() + " | " +
                 getMaxOccupants() + " | " +
                 getStatusString();
