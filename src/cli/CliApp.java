@@ -1,9 +1,9 @@
 package cli;
 
 import app.AppContext;
-import cli.menu.WelcomeMenu;
-import cli.menu.StudentMenu;
 import cli.menu.OwnerMenu;
+import cli.menu.StudentMenu;
+import cli.menu.WelcomeMenu;
 import users.Student;
 
 public class CliApp {

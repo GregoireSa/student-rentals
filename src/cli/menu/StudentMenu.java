@@ -15,7 +15,38 @@ public class StudentMenu {
         io = helper;
         session = appSession;
     }
+
     public void show(){
+        io.next();
+        io.title("Student Menu");
+        io.text("(1) View Listings");
+        io.text("(2) My bookings requests");
+        io.text("(0) Log out");
+
+        int choice = io.readInt("Choose option");
+
+        try{
+            switch(choice){
+                case 1 -> viewListings();
+                case 2 -> viewRequests();
+                case 0 -> logOut();
+                default -> io.printError("Invalid input.");
+            }
+        }
+        catch (IllegalArgumentException | IllegalStateException e){
+            io.printError(e.getMessage());
+        }
+    }
+
+    public void viewListings(){
+
+    }
+
+    public void viewRequests(){
+
+    }
+
+    public void logOut(){
         
     }
 }
