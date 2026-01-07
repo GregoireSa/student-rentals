@@ -233,7 +233,7 @@ public class OwnerMenu {
             io.text("(0) return to menu");
             
             Listing listing = request.getListing();
-            HomeOwner owner = listing.getOwner();
+            HomeOwner owner = validateOwner();
             BigDecimal price = listing.getPricePerWeek();
             BigDecimal deposit = listing.getDeposit();
 
