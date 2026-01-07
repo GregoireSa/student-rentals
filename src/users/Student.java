@@ -27,7 +27,10 @@ public class Student extends User {
     public void setUniversity(String newUniversity){
         university = newUniversity;
     }
-    public void setVerified(boolean newVerified){
-        verified = newVerified;
+    public void verify(){
+        verified = true;
+    }
+    public void unverify(){
+        verified = false;
     }
 }

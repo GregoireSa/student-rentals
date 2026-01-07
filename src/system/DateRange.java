@@ -21,9 +21,15 @@ public class DateRange {
     public LocalDate getStart(){
         return startDate;
     }
-
     public LocalDate getEnd(){
         return endDate;
+    }
+
+    public void setStart(LocalDate newStart){
+        startDate = newStart;
+    }
+    public void setEnd(LocalDate newEnd){
+        endDate = newEnd;
     }
 
 }

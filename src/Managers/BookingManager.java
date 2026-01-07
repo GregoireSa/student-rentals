@@ -55,7 +55,7 @@ public class BookingManager {
         
         validateBookingFields(price, deposit);
 
-        // throw if homeowner does not own the listing
+        // reject if homeowner does not own the listing
         Listing listing = request.getListing();
         HomeOwner listingOwner = listing.getOwner();
         if (!listingOwner.equals(approvingOwner)){
