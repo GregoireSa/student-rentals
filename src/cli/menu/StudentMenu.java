@@ -48,7 +48,8 @@ public class StudentMenu {
     public Student validateStudent(){
         User currentUser = session.getUser();
         if (!(currentUser instanceof Student)){
-            throw new IllegalStateException("You are not an owner. Logged out.");
+            session.logOut();
+            throw new IllegalStateException("You are not a student. Logged out.");
         }
         return (Student) currentUser;
     }
@@ -127,13 +128,29 @@ public class StudentMenu {
         // get stay duration (dates)
         LocalDate startDate;
         LocalDate endDate;
-        
+
+        if (listing.getAvailability().isEmpty()){
+            throw new IllegalStateException("Listing has no availability set.");
+        }
+
+        DateRange listingAvailability = listing.getAvailability().get(0);
+        LocalDate listingStart = listingAvailability.getStart();
+        LocalDate listingEnd = listingAvailability.getEnd();
+
         while (true){
             startDate = io.readDate("Start of stay");
             endDate = io.readDate("End of stay");
 
             if (endDate.isBefore(startDate)){
                 io.printError("End date must be after the start date.");
+                continue;
+            }
+            if (startDate.isBefore(listingStart)){
+                io.printError("Start of stay must be after the listing's start date.");
+                continue;
+            }
+            if (endDate.isAfter(listingEnd)){
+                io.printError("End of stay must be before the listing's end date.");
                 continue;
             }
             break;
@@ -144,6 +161,8 @@ public class StudentMenu {
         int occupants = io.readInt("Number of occupants (maximum " + maxOccupants + ")");
 
         BookingRequest request = context.bookings().requestBooking(student, listing, stay, occupants);
+        io.text("Booking request successfully created. Status: " + request.getStatus().toString().toLowerCase());
+        io.readLine("Press enter to continue.");
 
     }
 
@@ -154,7 +173,7 @@ public class StudentMenu {
         ArrayList<BookingRequest> myRequests = context.bookings().getStudentRequests(student);
 
         if (myRequests.isEmpty()){
-            io.printError("You don't have any listings yet.");
+            io.printError("You don't have any requests yet.");
             return;
         }
 
@@ -193,7 +212,7 @@ public class StudentMenu {
         io.text("Owner: " + request.getListing().getOwner().getName());
         io.text("Address: " + request.getListing().getAddress().toString());
         io.text("Stay: " + request.getStay().getStart() + " - " + request.getStay().getEnd());
-        io.text("Number of occupants: " + request.getOccupants() + "people");
+        io.text("Number of occupants: " + request.getOccupants() + " people");
     }
 
     public void logOut(){
