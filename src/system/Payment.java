@@ -7,7 +7,7 @@ public class Payment {
     public enum PaymentType {
         CARD,
         BANK_TRANSFER,
-        CASH
+        PAYPAL
     }
 
     public enum PaymentStatus {
