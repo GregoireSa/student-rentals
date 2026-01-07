@@ -54,6 +54,9 @@ public class Listing {
     public RoomType getRoomType(){
         return roomType;
     }
+    public String getRoomTypeString(){
+        return roomType.toString().toLowerCase();
+    }
     public int getMaxOccupants(){
         return maxOccupants;
     }
@@ -68,6 +71,9 @@ public class Listing {
     }
     public ListingStatus getStatus(){
         return status;
+    }
+    public String getStatusString(){
+        return status.toString().toLowerCase();
     }
     
     public void setAvailable(){

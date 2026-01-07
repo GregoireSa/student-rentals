@@ -5,11 +5,13 @@ public class Address {
     private String streetName;
     private int houseNumber;
     private String postCode;
+    private String city;
 
-    public Address(String street, int number, String pCode){
+    public Address(String street, int number, String pCode, String cityName){
         streetName = street;
         houseNumber = number;
         postCode = pCode;
+        city = cityName;
     }
 
     public String getStreetName(){
@@ -21,8 +23,12 @@ public class Address {
     public String getPostCode(){
         return postCode;
     }
-    public String getAddress(){
-        return houseNumber + " " + streetName + ", " + postCode; 
+    public String getCity(){
+        return city;
+    }
+    @Override
+    public String toString(){
+        return houseNumber + " " + streetName + " - " + city + " " + postCode; 
     }
 
     public void setStreetName(String newStreetName){
@@ -33,6 +39,9 @@ public class Address {
     }
     public void setPostCode(String newPostCode){
         postCode = newPostCode;
+    }
+    public void setCity(String newCity){
+        city = newCity;
     }
 
 }

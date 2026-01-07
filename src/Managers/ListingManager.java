@@ -59,4 +59,8 @@ public class ListingManager {
             listingStorage.addListing(newListing);
             return newListing;
     }
+
+    public ArrayList<Listing> getAllListings(){
+        return listingStorage.getListings();
+    }
 }

@@ -21,4 +21,8 @@ public class ListingStorage {
     public void addListing(Listing newListing){
         listings.add(newListing);
     }
+
+    public ArrayList<Listing> getListings(){
+        return listings;
+    }
 }
