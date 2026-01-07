@@ -213,8 +213,27 @@ public class StudentMenu {
         io.text("Address: " + request.getListing().getAddress().toString());
         io.text("Stay: " + request.getStay().getStart() + " - " + request.getStay().getEnd());
         io.text("Number of occupants: " + request.getOccupants() + " people");
+        io.text("");
 
-        io.readLine("Press enter to return to menu.");
+        // can cancel if request is still pending
+        if (request.getStatus().equals(BookingRequest.BookingRequestStatus.PENDING)){
+            io.text("(1) cancel request");
+            io.text("(0) return to menu");
+            
+            int choice = io.readInt("Choose option");
+            switch (choice){
+                case 1 -> {
+                    context.bookings().cancelBookingRequest(request);
+                    io.text("Request successfully cancelled.");
+                    io.readLine("Press enter to return to menu.");
+                }
+                case 0 -> {return;}
+                default -> io.printError("Invalid input.");
+            }
+        }
+        else{
+            io.readLine("Press enter to return to menu.");
+        }
     }
 
     public void logOut(){
