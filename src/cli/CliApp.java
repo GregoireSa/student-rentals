@@ -1,6 +1,10 @@
 package cli;
 
 import app.AppContext;
+import cli.menu.WelcomeMenu;
+import cli.menu.StudentMenu;
+import cli.menu.OwnerMenu;
+import users.Student;
 
 public class CliApp {
     // decides what menu to show until the program exits
@@ -20,7 +24,15 @@ public class CliApp {
 
         while (running){
 
-            System.out.println("Welcome to Student Rentals!");
+            if (!session.isLoggedIn()){
+                new WelcomeMenu(context, io, session).show();
+            }
+            else if (session.getUser() instanceof Student){
+                new StudentMenu(context, io, session).show();
+            }
+            else {
+                new OwnerMenu(context, io, session).show();
+            }
 
         }
 
