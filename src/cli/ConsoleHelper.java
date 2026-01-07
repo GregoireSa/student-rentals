@@ -81,4 +81,8 @@ public class ConsoleHelper {
         System.err.println(s);
     }
 
+    public void next(){
+        System.err.println("\n-------------------------\n");
+    }
+
 }
