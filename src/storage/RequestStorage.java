@@ -21,4 +21,8 @@ public class RequestStorage {
     public void addRequest(BookingRequest newRequest){
         requests.add(newRequest);
     }
+
+    public ArrayList<BookingRequest> getRequests(){
+        return requests;
+    }
 }

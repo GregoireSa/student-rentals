@@ -1,6 +1,7 @@
 package managers;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import storage.BookingStorage;
 import storage.RequestStorage;
 import system.Booking;
@@ -83,6 +84,19 @@ public class BookingManager {
 
     public void cancelBookingRequest(BookingRequest request){
         if (request.getStatus() == BookingRequest.BookingRequestStatus.PENDING) {request.cancel();}
+    }
+
+    public ArrayList<BookingRequest> getStudentRequests(Student student){
+        
+        ArrayList<BookingRequest> requests = requestStorage.getRequests();
+        ArrayList<BookingRequest> studentRequests = new ArrayList<>();
+
+        for (BookingRequest r : requests){
+            if (r.getStudent().equals(student)){
+                studentRequests.add(r);
+            }
+        }
+        return studentRequests;
     }
 
 }

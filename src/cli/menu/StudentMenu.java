@@ -3,9 +3,13 @@ package cli.menu;
 import app.AppContext;
 import cli.ConsoleHelper;
 import cli.Session;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import system.BookingRequest;
 import system.DateRange;
 import system.Listing;
+import users.Student;
+import users.User;
 
 public class StudentMenu {
         
@@ -39,6 +43,14 @@ public class StudentMenu {
         catch (IllegalArgumentException | IllegalStateException e){
             io.printError(e.getMessage());
         }
+    }
+
+    public Student validateStudent(){
+        User currentUser = session.getUser();
+        if (!(currentUser instanceof Student)){
+            throw new IllegalStateException("You are not an owner. Logged out.");
+        }
+        return (Student) currentUser;
     }
 
     public void browseListings(){
@@ -97,7 +109,7 @@ public class StudentMenu {
         int choice = io.readInt("Choose option");
 
         switch (choice){
-            case 1 -> createRequest();
+            case 1 -> createRequest(listing);
             case 0 -> {return;}
 
             default -> io.printError("Invalid option.");
@@ -105,12 +117,83 @@ public class StudentMenu {
         
     }
 
-    public void createRequest(){
+    public void createRequest(Listing listing){
+
+        io.next();
+        io.title("Request Booking - " + listing.getAddress().getCity());
+        
+        Student student = validateStudent();
+
+        // get stay duration (dates)
+        LocalDate startDate;
+        LocalDate endDate;
+        
+        while (true){
+            startDate = io.readDate("Start of stay");
+            endDate = io.readDate("End of stay");
+
+            if (endDate.isBefore(startDate)){
+                io.printError("End date must be after the start date.");
+                continue;
+            }
+            break;
+        }
+        DateRange stay = new DateRange(startDate, endDate);
+        
+        int maxOccupants = listing.getMaxOccupants();
+        int occupants = io.readInt("Number of occupants (maximum " + maxOccupants + ")");
+
+        BookingRequest request = context.bookings().requestBooking(student, listing, stay, occupants);
 
     }
 
     public void viewRequests(){
 
+        Student student = validateStudent();
+
+        ArrayList<BookingRequest> myRequests = context.bookings().getStudentRequests(student);
+
+        if (myRequests.isEmpty()){
+            io.printError("You don't have any listings yet.");
+            return;
+        }
+
+        io.next();
+        io.title("My Requests");
+        io.text("City - Stay - Number of Occupants - status");
+
+        for (int i = 0; i < myRequests.size(); i++){
+            BookingRequest r = myRequests.get(i);
+            io.text("(" + (i + 1) + ") " + r.toString());
+        }
+
+        io.text("");
+        io.text("(n) view listing 'n'");
+        io.text("(0) return to menu");
+        int choice = io.readInt("Choose option");
+
+        if (choice == 0) return;
+        else if (choice > 0 && choice <= myRequests.size()){
+            BookingRequest selectedRequest = myRequests.get(choice - 1);
+            viewRequest(selectedRequest);
+        }
+        else {
+            io.printError("Invalid choice.");
+        }
+    }
+
+    public void viewRequest(BookingRequest request){
+
+        io.next();
+        // show "{city name} request [{status}]"
+        io.title(request.getListing().getAddress().getCity() + " Request" +
+        " [" + request.getStatus().toString().toLowerCase() + "]");
+        io.text("ID: " + request.getRequestId());
+        io.text("Student: " + validateStudent().getName());
+        io.text("Owner: " + request.getListing().getOwner().getName());
+        io.text("Address: " + request.getListing().getAddress().toString());
+        io.text("Stay: " + request.getStay().getStart() + " - " + request.getStay().getEnd());
+        io.text("Number of occupants: " + request.getOccupants() + "people");
     }
 
     public void logOut(){

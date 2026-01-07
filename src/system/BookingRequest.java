@@ -63,4 +63,12 @@ public class BookingRequest {
     public void setOccupants(int newOccupants){
         occupants = newOccupants;
     }
+
+    @Override
+    public String toString(){
+        return listing.getAddress().getCity() + " | " +
+        stay.getStart() + " - " + stay.getEnd() + " | " +
+        occupants + " people" + " | " +
+        "[" + requestStatus.toString().toLowerCase() + "]";
+    }
 }
