@@ -45,6 +45,12 @@ public class BookingManager {
 
     public BookingRequest requestBooking(Student student, Listing listing, DateRange stay,
         int occupants){
+
+        // ensure that the listing is still available
+        if (listing.getStatus().equals(Listing.ListingStatus.UNAVAILABLE)){
+            throw new IllegalStateException("This listing is not currently available.");
+        }
+
         validateRequestFields(student, listing, stay);
         BookingRequest newRequest = new BookingRequest(student, listing, stay, occupants);
         requestStorage.addRequest(newRequest);
