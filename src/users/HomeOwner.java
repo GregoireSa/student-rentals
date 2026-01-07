@@ -18,10 +18,10 @@ public class HomeOwner extends User {
         identityVerified = false;
     }
    
-    public PaymentMethod getpaymentMethod(){
+    public PaymentMethod getPaymentMethod(){
         return paymentMethod;
     }
-    public boolean isIndentityVerified(){
+    public boolean isIdentityVerified(){
         return identityVerified;
     }
 

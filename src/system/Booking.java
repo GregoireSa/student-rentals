@@ -65,12 +65,12 @@ public class Booking {
             status = BookingStatus.REFUNDED;
         }
     }
-    public void pay_deposit(){
+    public void payDeposit(){
         if (status == BookingStatus.AWAITING_PAYMENT){
             status = BookingStatus.DEPOSIT_PAID;
         }
     }
-    public void pay_rent(){
+    public void payRent(){
         if (status == BookingStatus.AWAITING_PAYMENT ||
             status == BookingStatus.DEPOSIT_PAID){
             status = BookingStatus.RENT_PAID;
