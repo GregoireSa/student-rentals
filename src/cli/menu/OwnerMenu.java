@@ -30,7 +30,7 @@ public class OwnerMenu {
         io.title("Owner Menu");
         io.text("(1) Create listing");
         io.text("(2) My listings");
-        io.text("(3) View bookings requests");
+        io.text("(3) View booking requests");
         io.text("(0) Log out");
 
         int choice = io.readInt("Choose option");
@@ -239,8 +239,16 @@ public class OwnerMenu {
 
             int choice = io.readInt("Choose option");
             switch (choice){
-                case 1 -> context.bookings().approveBookingRequest(request, owner, price, deposit);
-                case 2 -> context.bookings().rejectBookingRequest(request);
+                case 1 -> {
+                    context.bookings().approveBookingRequest(request, owner, price, deposit);
+                    io.text("Booking successfully approved.");
+                    io.readLine("Press enter to return to menu.");
+                }
+                case 2 -> {
+                    context.bookings().rejectBookingRequest(request);
+                    io.text("Booking successfully rejected.");
+                    io.readLine("Press enter to return to menu.");
+                }
                 case 0 -> {return;}
                 default -> io.printError("Invalid input.");
             }
