@@ -54,6 +54,7 @@ public class BookingManager {
         validateRequestFields(student, listing, stay);
         BookingRequest newRequest = new BookingRequest(student, listing, stay, occupants);
         requestStorage.addRequest(newRequest);
+        listing.setUnavailable();
         return newRequest;
     }
 
@@ -73,7 +74,6 @@ public class BookingManager {
             throw new IllegalStateException("Request is not pending so it cannot be approved.");
         }
 
-        listing.setUnavailable();
         request.approve();
 
         Booking newBooking = new Booking(
