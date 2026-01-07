@@ -46,7 +46,7 @@ public class ListingManager {
     public Listing addListing(HomeOwner owner, Address address, RoomType roomType,
         int maxOccupants, BigDecimal pricePerWeek, BigDecimal deposit,
         ArrayList<DateRange> availability){
-        
+
             validateFields(owner, address, roomType, maxOccupants, pricePerWeek,
                 deposit, availability);
 
