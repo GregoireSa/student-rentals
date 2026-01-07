@@ -67,6 +67,7 @@ public class BookingManager {
             throw new IllegalStateException("Request is not pending so it cannot be approved.");
         }
 
+        listing.setUnavailable();
         request.approve();
 
         Booking newBooking = new Booking(
