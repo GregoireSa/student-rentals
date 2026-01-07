@@ -77,7 +77,7 @@ public class StudentMenu {
     public void viewListing(Listing listing){
 
         io.next();
-        io.title(listing.getAddress().getCity() + "Listing" +
+        io.title(listing.getAddress().getCity() + " Listing" +
         " [" + listing.getStatusString() + "]");
         io.text("ID: " + listing.getListingId());
         io.text("Owner: " + listing.getOwner());
