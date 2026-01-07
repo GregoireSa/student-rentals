@@ -3,7 +3,10 @@ package cli.menu;
 import app.AppContext;
 import cli.ConsoleHelper;
 import cli.Session;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import system.Address;
 import system.DateRange;
 import system.Listing;
 import users.HomeOwner;
@@ -45,19 +48,81 @@ public class OwnerMenu {
         }
     }
 
-    public void createListing(){
-
-    }
-
-    public void viewMyListings(){
-
+    private HomeOwner validateOwner(){
         User currentUser = session.getUser();
-        // ensure that the user is a home owner
         if (!(currentUser instanceof HomeOwner)){
             session.logOut();
             throw new IllegalStateException("You are not an owner. Logged out.");
         }
-        HomeOwner owner = (HomeOwner) currentUser;
+        return (HomeOwner) currentUser;
+    }
+
+    public void createListing(){
+
+        io.next();
+        io.title("Create a new listing");
+
+        HomeOwner owner = validateOwner();
+
+        // get address
+        String streetName = io.readLine("Street name");
+        int houseNumber = io.readInt("House number");
+        String postcode = io.readLine("Postcode");
+        String city = io.readLine("City");
+        Address address = new Address(streetName, houseNumber, postcode, city);
+
+        // get room type
+        io.text("Room type:");
+        io.text("(1) en-suite");
+        io.text("(2) shared");
+        io.text("(3) studio");
+        int type = io.readInt("Choose option");
+
+        Listing.RoomType roomType;
+
+        switch (type){
+            case 1 -> roomType = Listing.RoomType.ENSUITE;
+            case 2 -> roomType = Listing.RoomType.SHARED;
+            case 3 -> roomType = Listing.RoomType.STUDIO;
+            default -> throw new IllegalArgumentException("Invalid room type.");
+        }
+
+        // get other fields
+        int maxOccupants = io.readInt("Max. occupants");
+        BigDecimal pricePerWeek = io.readCurrency("£/week");
+        BigDecimal deposit = io.readCurrency("Deposit amount");
+
+        // get date range
+        LocalDate startDate;
+        LocalDate endDate;
+
+        while (true){
+
+            startDate = io.readDate("Available from");
+            endDate = io.readDate("Available until");
+            
+            if (endDate.isBefore(startDate)){
+                io.printError("End date must be after the start date.");
+                continue;
+            }
+            break;
+        }
+
+        DateRange dateRange = new DateRange(startDate, endDate);
+        ArrayList<DateRange> availability = new ArrayList<>();
+        availability.add(dateRange);
+
+        Listing newListing = context.listings().addListing(owner, address, roomType, maxOccupants,
+                                                    pricePerWeek, deposit, availability);
+        
+        io.text("\nSuccessfully created listing.");
+
+        viewListing(newListing);
+    }
+
+    public void viewMyListings(){
+
+        HomeOwner owner = validateOwner();
         ArrayList<Listing> myListings = context.listings().findListingsByOwner(owner);
 
         if (myListings.isEmpty()){
@@ -67,7 +132,7 @@ public class OwnerMenu {
 
         io.next();
         io.title("My Listings");
-        io.text("ID - City - £/week - No Occupants - status");
+        io.text("City - £/week - No Occupants - status");
         
         for (int i = 0; i < myListings.size(); i++){
             Listing l = myListings.get(i);

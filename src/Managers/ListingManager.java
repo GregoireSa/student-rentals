@@ -19,10 +19,10 @@ public class ListingManager {
 
     private void validateFields(HomeOwner owner, Address address, RoomType roomType,
         int maxOccupants, BigDecimal pricePerWeek, BigDecimal deposit,
-        ArrayList<DateRange> availability, Listing.ListingStatus status){
+        ArrayList<DateRange> availability){
 
             if (owner == null || address == null || roomType == null || pricePerWeek == null ||
-                deposit == null || availability == null || status == null){
+                deposit == null || availability == null){
                     throw new IllegalArgumentException("Field cannot be null.");
                 }
             if (maxOccupants <= 0){
@@ -35,9 +35,6 @@ public class ListingManager {
             if (deposit.signum() <= 0){
                 throw new IllegalArgumentException("Deposit must be greater than 0.");
             }
-            if (deposit.compareTo(pricePerWeek) >= 0){
-                throw new IllegalArgumentException("Deposit must be less than the price.");
-            }
 
             for (DateRange d : availability){
                 if (d == null){
@@ -48,13 +45,13 @@ public class ListingManager {
 
     public Listing addListing(HomeOwner owner, Address address, RoomType roomType,
         int maxOccupants, BigDecimal pricePerWeek, BigDecimal deposit,
-        ArrayList<DateRange> availability, Listing.ListingStatus status){
+        ArrayList<DateRange> availability){
         
             validateFields(owner, address, roomType, maxOccupants, pricePerWeek,
-                deposit, availability, status);
+                deposit, availability);
 
             Listing newListing = new Listing(owner, address, roomType, maxOccupants,
-                pricePerWeek, deposit, availability, status);
+                pricePerWeek, deposit, availability);
             
             listingStorage.addListing(newListing);
             return newListing;
