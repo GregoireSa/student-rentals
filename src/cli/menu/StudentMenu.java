@@ -47,6 +47,13 @@ public class StudentMenu {
     }
 
     public void logOut(){
+        io.next();
+        String confirm = io.readLine("Are you sure you want to log out? (y/n)");
+        confirm = confirm.toLowerCase();
         
+        switch (confirm){
+            case "y", "yes" -> session.logOut();
+            // anything but yes should cancel
+        }
     }
 }
