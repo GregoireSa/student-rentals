@@ -60,6 +60,18 @@ public class ListingManager {
             return newListing;
     }
 
+    public ArrayList<Listing> findListingByOwner(HomeOwner owner){
+        
+        ArrayList<Listing> ownerListings = new ArrayList<>();
+        
+        for (Listing l : listingStorage.getListings()){
+            if (l.getOwner().equals(owner)){
+                ownerListings.add(l);
+            }
+        }
+        return ownerListings;
+    }
+
     public ArrayList<Listing> getAllListings(){
         return listingStorage.getListings();
     }
