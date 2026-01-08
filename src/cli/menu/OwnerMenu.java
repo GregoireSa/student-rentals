@@ -161,7 +161,7 @@ public class OwnerMenu {
         io.title(listing.getAddress().getCity() + " Listing" +
         " [" + listing.getStatusString() + "]");
         io.text("ID: " + listing.getListingId());
-        io.text("Owner: " + listing.getOwner());
+        io.text("Owner: " + listing.getOwner().getName());
         io.text("Address: " + listing.getAddress().toString());
         io.text("Room type: " + listing.getRoomTypeString());
         io.text("Max. occupants: " + listing.getMaxOccupants());
